@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <?!= include('Css'); ?>
+  <style>
+    .login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login .icard { width: min(420px, 100%); padding: 22px 26px 40px; display: grid; gap: 16px; }
+    header { background: var(--wood); color: var(--card); border-bottom: 6px solid #4f3520; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+    header h1 { font-size: 24px; }
+    header small { color: #ead7b4; letter-spacing: .2em; text-transform: uppercase; font-size: 11px; }
+    header .btn.line { color: var(--card); border-color: #d9b98a; }
+    header .btn.line:hover { background: #5a3d24; }
+    .count { display: grid; grid-template-columns: repeat(5, 1fr); margin: 22px 0; border: 1px solid var(--rule); background: var(--card); }
+    .count div { padding: 12px 16px; border-right: 1px dashed var(--rule); }
+    .count div:last-child { border-right: 0; }
+    .count b { display: block; font-family: "Libre Baskerville"; font-size: 26px; }
+    .count b.r { color: var(--red); }
+    .count small { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; color: var(--muted); }
+    .panel { background: var(--card); border: 2px solid var(--wood); border-top: 0; padding: 22px; margin-bottom: 40px; }
+    .meja { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .meja h2 { font-size: 22px; margin-bottom: 12px; }
+    .step { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .step b.n { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--red); color: var(--red); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+    .inline { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+    .member { margin-top: 18px; }
+    .member .icard { padding-bottom: 34px; }
+    .member h3 { font-size: 22px; }
+    .loan { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .loan .act { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--manila); border: 1px solid var(--rule); padding: 4px 6px 4px 10px; font-size: 14px; }
+    .chip button { border: 0; background: none; padding: 0; display: flex; }
+    .chip .ico { width: 14px; height: 14px; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .tbl th { text-align: left; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; color: var(--muted); border-bottom: 2px solid var(--red); padding: 8px 6px; }
+    .tbl td { border-bottom: 1px solid var(--line); padding: 9px 6px; vertical-align: middle; }
+    .tbl td .act { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tool { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 16px; }
+    .tool .field { min-width: 220px; flex: 1; }
+    .lap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+    .lap h3 { font-size: 18px; margin-bottom: 10px; }
+    .bars { display: flex; align-items: flex-end; gap: 8px; height: 200px; border-bottom: 2px solid var(--ink); }
+    .bars div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: 12px; }
+    .bars i { display: block; width: 100%; background: var(--blue); border: 1px solid var(--ink); border-bottom: 0; }
+    .bars div:last-child i { background: var(--red); }
+    .xax { display: flex; gap: 8px; font-size: 11px; margin-top: 4px; }
+    .xax span { flex: 1; text-align: center; }
+    .rank { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; padding: 6px 0; border-bottom: 1px dotted var(--rule); font-size: 14px; }
+    .rank b.n { color: var(--red); }
+    .tblwrap { overflow-x: auto; }
+    @media (max-width: 900px) {
+      .meja, .lap { grid-template-columns: 1fr; }
+      .count { grid-template-columns: 1fr 1fr; }
+      .count div { border-bottom: 1px dashed var(--rule); }
+      .panel { padding: 14px; }
+      .tbl .hm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="vLogin" class="login">
+    <form class="icard" id="fLogin">
+      <div class="ih"><span>Meja sirkulasi</span><span>Petugas</span></div>
+      <h1 style="font-size:28px">Masuk petugas</h1>
+      <label class="field"><span>Password</span><input class="input" type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn" id="btnLogin">Masuk</button>
+    </form>
+  </div>
+
+  <div id="vApp" hidden>
+    <header><div class="wrap">
+      <div><small>Meja sirkulasi</small><h1 id="judul"></h1></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn line sm" href="<?= urlApp ?>" target="_blank">Katalog publik</a><button class="btn line sm" id="btnKeluar">Keluar</button></div>
+    </div></header>
+    <div class="wrap">
+      <div class="count" id="count"></div>
+      <div class="dividers" id="tabs">
+        <button data-t="meja" class="on">Sirkulasi</button>
+        <button data-t="aktif">Sedang dipinjam <small id="nAktif"></small></button>
+        <button data-t="pesan">Pesanan <small id="nPesan"></small></button>
+        <button data-t="anggota">Anggota</button>
+        <button data-t="lap">Laporan</button>
+      </div>
+
+      <div class="panel" id="p-meja">
+        <div class="meja">
+          <div>
+            <div class="step"><b class="n">1</b><h2 style="margin:0">Anggota</h2></div>
+            <form class="inline" id="fNis"><label class="field"><span>NIS / NIP</span><input class="input" id="inNis" list="dlAng" inputmode="numeric" autocomplete="off"></label><button class="btn">Cek</button></form>
+            <datalist id="dlAng"></datalist>
+            <div class="member" id="member"></div>
+          </div>
+          <div>
+            <div class="step"><b class="n">2</b><h2 style="margin:0">Buku yang dipinjam</h2></div>
+            <form class="inline" id="fKode"><label class="field"><span>Kode buku / judul</span><input class="input" id="inKode" list="dlBuku" autocomplete="off" placeholder="B0001"></label><button class="btn line">Tambah</button></form>
+            <datalist id="dlBuku"></datalist>
+            <div class="chips" id="keranjang"></div>
+            <button class="btn red" id="btnPinjam" disabled>Catat peminjaman</button>
+            <div class="muted" style="font-size:13px;margin-top:10px" id="infoAturan"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-aktif" hidden>
+        <div class="tool"><label class="field"><span>Saring</span><input class="input" id="qAktif" placeholder="nama, kelas, atau judul"></label><label class="field" style="max-width:220px"><span>Tampilkan</span><select class="input" id="fTelat"><option value="">Semua</option><option value="1">Terlambat saja</option></select></label></div>
+        <div class="tblwrap"><table class="tbl" id="tAktif"></table></div>
+      </div>
+
+      <div class="panel" id="p-pesan" hidden><div class="tblwrap"><table class="tbl" id="tPesan"></table></div></div>
+
+      <div class="panel" id="p-anggota" hidden>
+        <form id="fAng" style="display:grid;grid-template-columns:repeat(6,1fr) auto;gap:12px;align-items:end;margin-bottom:18px">
+          <label class="field"><span>NIS / NIP</span><input class="input" name="nis" inputmode="numeric" required></label>
+          <label class="field" style="grid-column:span 2"><span>Nama</span><input class="input" name="nama" required></label>
+          <label class="field"><span>Kelas</span><input class="input" name="kelas"></label>
+          <label class="field"><span>Jenis</span><select class="input" name="jenis"><option>Siswa</option><option>Guru</option></select></label>
+          <label class="field"><span>PIN awal</span><input class="input" name="pin" inputmode="numeric" maxlength="6" required></label>
+          <button class="btn">Tambah</button>
+          <label class="field" style="grid-column:1 / span 2"><span>No HP (opsional)</span><input class="input" name="hp" inputmode="tel"></label>
+        </form>
+        <div class="tool"><label class="field"><span>Cari anggota</span><input class="input" id="qAng"></label></div>
+        <div class="tblwrap"><table class="tbl" id="tAng"></table></div>
+      </div>
+
+      <div class="panel" id="p-lap" hidden>
+        <div class="tool"><label class="field" style="max-width:200px"><span>Ekspor dari</span><input class="input" type="date" id="eDari"></label><label class="field" style="max-width:200px"><span>sampai</span><input class="input" type="date" id="eSampai"></label><button class="btn line" id="btnCsv"><span id="icDl"></span>Unduh CSV</button></div>
+        <div id="lap"></div>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    var TOKEN = null, S = null, KER = [], INFO = null;
+    try { TOKEN = sessionStorage.getItem('tok_perpus'); } catch (e) {}
+    $('#icDl').innerHTML = IK.dl;
+
+    $('#fLogin').addEventListener('submit', function (e) {
+      e.preventDefault(); var b = $('#btnLogin'); b.disabled = true;
+      rpc('masukAdmin', e.target.password.value).then(function (t) { TOKEN = t; try { sessionStorage.setItem('tok_perpus', t); } catch (x) {} return muat(); })
+        .catch(function (e) { toast(e.message, true); }).then(function () { b.disabled = false; });
+    });
+    $('#btnKeluar').onclick = function () { try { sessionStorage.removeItem('tok_perpus'); } catch (x) {} location.reload(); };
+    function gagal(e) { toast(e.message, true); if (/Sesi/.test(e.message)) { $('#vApp').hidden = true; $('#vLogin').hidden = false; } }
+
+    function muat() {
+      return rpc('getSirkulasi', TOKEN).then(function (d) {
+        S = d; $('#vLogin').hidden = true; $('#vApp').hidden = false; $('#judul').textContent = d.nama + ' · ' + d.sekolah;
+        $('#count').innerHTML = '<div><b>' + d.angka.dipinjam + '</b><small>sedang dipinjam</small></div><div><b class="r">' + d.angka.telat + '</b><small>terlambat</small></div><div><b>' + d.angka.hariIni + '</b><small>dipinjam hari ini</small></div><div><b>' + d.angka.kembaliHariIni + '</b><small>kembali hari ini</small></div><div><b class="r">' + rupiah(d.angka.dendaBelum) + '</b><small>denda belum dibayar</small></div>';
+        $('#dlAng').innerHTML = d.anggota.filter(function (a) { return a.aktif; }).map(function (a) { return '<option value="' + esc(a.nis) + '">' + esc(a.nama) + ' / ' + esc(a.kelas) + '</option>'; }).join('');
+        $('#dlBuku').innerHTML = d.buku.filter(function (b) { return b.aktif; }).map(function (b) { return '<option value="' + esc(b.kode) + '">' + esc(b.judul) + ' (tersedia ' + b.tersedia + ')</option>'; }).join('');
+        $('#infoAturan').textContent = 'Lama pinjam ' + d.aturan.lama + ' hari, maksimal ' + d.aturan.maks + ' buku, denda ' + rupiah(d.aturan.denda) + '/hari (maks ' + rupiah(d.aturan.dendaMaks) + ' per buku).';
+        $('#nAktif').textContent = d.aktif.length; $('#nPesan').textContent = d.pesanan.length;
+        if (!$('#eDari').value) { $('#eSampai').value = d.hariIni; $('#eDari').value = d.hariIni.slice(0, 8) + '01'; }
+        tabelAktif(); tabelPesan(); tabelAng(); keranjang();
+        if (INFO) cekNis(INFO.nis);
+      }).catch(gagal);
+    }
+
+    // ---------- Meja sirkulasi ----------
+    function cekNis(nis) {
+      return rpc('infoAnggota', TOKEN, nis).then(function (a) {
+        INFO = a;
+        $('#member').innerHTML = '<div class="icard"><div class="ih"><span>' + esc(a.nis) + '</span><span>' + esc(a.jenis) + ' &middot; ' + esc(a.kelas) + '</span></div><div class="ln"><h3>' + esc(a.nama) + '</h3></div>' +
+          '<div class="ln">' + (a.blok ? '<span class="stamp no">Tidak bisa pinjam</span> <span style="color:var(--red)">' + esc(a.blok) + '</span>' : '<span class="stamp ok">Boleh pinjam ' + a.sisaKuota + ' buku lagi</span>') + '</div>' +
+          (a.pinjaman.length ? a.pinjaman.map(function (p) {
+            return '<div class="loan"><span><b>' + esc(p.judul) + '</b><br><span class="muted" style="font-size:13px">' + esc(p.kode) + ' &middot; kembali ' + esc(tgl(p.tempo)) + (p.telat ? ' &middot; <span style="color:var(--red)">telat ' + p.telat + ' hari, denda ' + rupiah(p.denda) + '</span>' : '') + '</span></span>' +
+              '<span class="act"><button class="btn sm" data-kembali="' + esc(p.id) + '" data-denda="' + p.denda + '">' + IK.undo + 'Kembali</button>' + (!p.panjang && !p.telat ? '<button class="btn line sm" data-panjang="' + esc(p.id) + '">Perpanjang</button>' : '') + '</span></div>';
+          }).join('') : '<div class="ln muted">Tidak ada pinjaman aktif.</div>') +
+          (a.dendaBelum.length ? a.dendaBelum.map(function (d) { return '<div class="loan"><span>Denda: ' + esc(d.judul) + '<br><span class="muted" style="font-size:13px">kembali ' + esc(tgl(d.kembali)) + '</span></span><span class="act"><button class="btn red sm" data-bayar="' + esc(d.id) + '">Bayar ' + rupiah(d.denda) + '</button></span></div>'; }).join('') : '') + '</div>';
+        keranjang();
+      }).catch(function (e) { INFO = null; $('#member').innerHTML = ''; keranjang(); toast(e.message, true); });
+    }
+    $('#fNis').addEventListener('submit', function (e) { e.preventDefault(); cekNis($('#inNis').value); });
+    $('#member').addEventListener('click', function (e) {
+      var k = e.target.closest('[data-kembali]'), p = e.target.closest('[data-panjang]'), b = e.target.closest('[data-bayar]');
+      if (k) {
+        var denda = +k.dataset.denda, bayar = denda ? confirm('Denda ' + rupiah(denda) + '. Sudah dibayar sekarang?\nOK = lunas, Batal = dicatat sebagai tunggakan.') : false;
+        k.disabled = true;
+        rpc('kembalikan', TOKEN, k.dataset.kembali, bayar).then(function (r) { toast('Buku dikembalikan' + (r.denda ? ', denda ' + rupiah(r.denda) + (r.lunas ? ' lunas' : ' dicatat') : '') + '.' + (r.antre ? ' Ada ' + r.antre + ' pemesan, simpan di meja.' : '')); muat(); }).catch(gagal);
+      }
+      if (p) rpc('perpanjang', TOKEN, p.dataset.panjang).then(function (r) { toast('Diperpanjang sampai ' + tgl(r.tempo) + '.'); muat(); }).catch(gagal);
+      if (b) rpc('bayarDenda', TOKEN, b.dataset.bayar).then(function (r) { toast('Denda ' + rupiah(r.denda) + ' lunas.'); muat(); }).catch(gagal);
+    });
+    $('#fKode').addEventListener('submit', function (e) {
+      e.preventDefault(); var v = $('#inKode').value.trim().toUpperCase(); if (!v) return;
+      var b = S.buku.filter(function (x) { return x.kode === v || x.judul.toUpperCase() === v; })[0];
+      if (!b) return toast('Kode buku tidak ditemukan.', true);
+      if (KER.indexOf(b.kode) < 0) KER.push(b.kode);
+      $('#inKode').value = ''; keranjang();
+    });
+    function keranjang() {
+      $('#keranjang').innerHTML = KER.map(function (k) { var b = S.buku.filter(function (x) { return x.kode === k; })[0] || {}; return '<span class="chip">' + esc(k) + ' &middot; ' + esc(b.judul) + (b.tersedia < 1 ? ' <b style="color:var(--red)">(habis)</b>' : '') + '<button data-hapus="' + esc(k) + '" aria-label="hapus">' + IK.x + '</button></span>'; }).join('');
+      $('#btnPinjam').disabled = !(INFO && !INFO.blok && KER.length);
+    }
+    $('#keranjang').addEventListener('click', function (e) { var b = e.target.closest('[data-hapus]'); if (b) { KER = KER.filter(function (k) { return k !== b.dataset.hapus; }); keranjang(); } });
+    $('#btnPinjam').onclick = function () {
+      var b = $('#btnPinjam'); b.disabled = true;
+      rpc('pinjamBuku', TOKEN, INFO.nis, KER).then(function (r) { toast(r.buku.length + ' buku dipinjam ' + r.nama + ', kembali ' + tgl(r.buku[0].tempo) + '.'); KER = []; muat(); }).catch(gagal).then(function () { keranjang(); });
+    };
+
+    // ---------- Tabel ----------
+    function tabelAktif() {
+      var q = $('#qAktif').value.toLowerCase(), t = $('#fTelat').value;
+      var rows = S.aktif.filter(function (p) { return (!t || p.telat) && (!q || (p.nama + ' ' + p.kelas + ' ' + p.judul).toLowerCase().indexOf(q) >= 0); });
+      $('#tAktif').innerHTML = '<tr><th>Peminjam</th><th>Buku</th><th class="hm">Dipinjam</th><th>Kembali</th><th>Denda</th><th></th></tr>' + (rows.length ? rows.map(function (p) {
+        var pesan = 'Halo ' + p.nama + ', ini pengingat dari ' + S.nama + ': buku "' + p.judul + '" ' + (p.telat ? 'sudah terlambat ' + p.telat + ' hari (denda ' + rupiah(p.denda) + ').' : 'jatuh tempo ' + tglHari(p.tempo) + '.') + ' Mohon segera dikembalikan. Terima kasih.';
+        return '<tr><td><b>' + esc(p.nama) + '</b><br><span class="muted">' + esc(p.kelas) + '</span></td><td>' + esc(p.judul) + '<br><span class="muted">' + esc(p.kode) + '</span></td><td class="hm">' + esc(tgl(p.pinjam)) + '</td>' +
+          '<td>' + (p.telat ? '<span class="stamp no">' + esc(tgl(p.tempo)) + '</span>' : esc(tgl(p.tempo))) + '</td><td>' + (p.denda ? rupiah(p.denda) : '-') + '</td>' +
+          '<td><div class="act"><button class="btn sm" data-nis="' + esc(p.nis) + '">Proses</button>' + (p.hp ? '<a class="btn line sm" target="_blank" href="https://wa.me/' + esc(p.hp) + '?text=' + encodeURIComponent(pesan) + '">' + IK.msg + 'Ingatkan</a>' : '') + '</div></td></tr>';
+      }).join('') : '<tr><td colspan="6" class="muted">Tidak ada data.</td></tr>');
+    }
+    $('#qAktif').oninput = tabelAktif; $('#fTelat').onchange = tabelAktif;
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-nis]'); if (!b) return;
+      bukaTab('meja'); $('#inNis').value = b.dataset.nis; cekNis(b.dataset.nis);
+      if (b.dataset.kode) { KER = [b.dataset.kode]; keranjang(); }
+    });
+    function tabelPesan() {
+      $('#tPesan').innerHTML = '<tr><th>Dipesan</th><th>Anggota</th><th>Buku</th><th>Antrean</th><th>Status rak</th><th></th></tr>' + (S.pesanan.length ? S.pesanan.map(function (p) {
+        var pesan = 'Halo ' + p.nama + ', buku "' + p.judul + '" yang kamu pesan sudah tersedia di ' + S.nama + '. Silakan ambil di meja petugas.';
+        return '<tr><td>' + esc(p.dibuat) + '</td><td><b>' + esc(p.nama) + '</b><br><span class="muted">' + esc(p.kelas) + '</span></td><td>' + esc(p.judul) + '</td><td>ke-' + p.urutan + '</td>' +
+          '<td>' + (p.tersedia >= p.urutan ? '<span class="stamp ok">Siap diambil</span>' : '<span class="stamp wait">Menunggu kembali</span>') + '</td>' +
+          '<td><div class="act">' + (p.tersedia >= p.urutan ? '<button class="btn sm" data-nis="' + esc(p.nis) + '" data-kode="' + esc(p.kode) + '">Pinjamkan</button>' + (p.hp ? '<a class="btn line sm" target="_blank" href="https://wa.me/' + esc(p.hp) + '?text=' + encodeURIComponent(pesan) + '">' + IK.msg + 'Kabari</a>' : '') : '') + '</div></td></tr>';
+      }).join('') : '<tr><td colspan="6" class="muted">Belum ada pesanan.</td></tr>');
+    }
+    function tabelAng() {
+      var q = $('#qAng').value.toLowerCase();
+      var rows = S.anggota.filter(function (a) { return !q || (a.nis + ' ' + a.nama + ' ' + a.kelas).toLowerCase().indexOf(q) >= 0; });
+      $('#tAng').innerHTML = '<tr><th>NIS / NIP</th><th>Nama</th><th>Kelas</th><th class="hm">Jenis</th><th></th></tr>' + rows.map(function (a) {
+        return '<tr><td>' + esc(a.nis) + '</td><td><b>' + esc(a.nama) + '</b>' + (a.aktif ? '' : ' <span class="stamp no">nonaktif</span>') + '</td><td>' + esc(a.kelas) + '</td><td class="hm">' + esc(a.jenis) + '</td>' +
+          '<td><div class="act"><button class="btn line sm" data-pin="' + esc(a.nis) + '">' + IK.key + (a.punyaPin ? 'Reset PIN' : 'Atur PIN') + '</button></div></td></tr>';
+      }).join('');
+    }
+    $('#qAng').oninput = tabelAng;
+    $('#tAng').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pin]'); if (!b) return;
+      var pin = prompt('PIN baru untuk ' + b.dataset.pin + ' (4-6 angka):'); if (!pin) return;
+      rpc('aturPin', TOKEN, b.dataset.pin, pin).then(function (r) { toast('PIN ' + r.nama + ' diperbarui. Sesi lamanya otomatis keluar.'); muat(); }).catch(gagal);
+    });
+    $('#fAng').addEventListener('submit', function (e) {
+      e.preventDefault(); var f = e.target, d = {};
+      ['nis', 'nama', 'kelas', 'jenis', 'pin', 'hp'].forEach(function (n) { d[n] = f[n].value; });
+      rpc('tambahAnggota', TOKEN, d).then(function (r) { toast(r.nama + ' ditambahkan.'); f.reset(); muat(); }).catch(gagal);
+    });
+
+    // ---------- Laporan ----------
+    function laporan() {
+      rpc('getLaporan', TOKEN).then(function (L) {
+        var mx = Math.max.apply(null, L.bulan.map(function (b) { return b.n; }).concat([1])), a = L.angka;
+        var bln = function (k) { return BULAN[+k.slice(5, 7) - 1]; };
+        $('#lap').innerHTML = '<div class="count" style="margin-top:0"><div><b>' + a.total + '</b><small>total peminjaman</small></div><div><b>' + a.tepat + '%</b><small>kembali tepat waktu</small></div><div><b>' + rupiah(a.dendaMasuk) + '</b><small>denda terkumpul</small></div><div><b class="r">' + rupiah(a.dendaBelum + a.dendaBerjalan) + '</b><small>tunggakan + berjalan</small></div><div><b>' + a.tidakPernah + '</b><small>judul belum pernah dipinjam</small></div></div>' +
+          '<div class="lap"><div><h3>Peminjaman 12 bulan terakhir</h3><div class="bars">' + L.bulan.map(function (b) { return '<div><span>' + b.n + '</span><i style="height:' + Math.max(2, b.n / mx * 88) + '%"></i></div>'; }).join('') + '</div><div class="xax">' + L.bulan.map(function (b) { return '<span>' + bln(b.bulan) + '</span>'; }).join('') + '</div>' +
+          '<h3 style="margin-top:26px">Buku terpopuler</h3>' + L.populer.map(function (p, i) { return '<div class="rank"><b class="n">' + (i + 1) + '</b><span>' + esc(p.judul) + ' <span class="muted">' + esc(p.penulis) + '</span></span><b>' + p.n + 'x</b></div>'; }).join('') + '</div>' +
+          '<div><h3>Kelas paling rajin</h3>' + L.kelas.map(function (k, i) { return '<div class="rank"><b class="n">' + (i + 1) + '</b><span>' + esc(k.kelas) + '</span><b>' + k.n + '</b></div>'; }).join('') +
+          '<h3 style="margin-top:22px">Pembaca teraktif</h3>' + L.pembaca.map(function (p, i) { return '<div class="rank"><b class="n">' + (i + 1) + '</b><span>' + esc(p.nama) + ' <span class="muted">' + esc(p.kelas) + '</span></span><b>' + p.n + '</b></div>'; }).join('') +
+          '<h3 style="margin-top:22px">Per kategori</h3>' + L.kategori.map(function (k) { return '<div class="rank"><b class="n"></b><span>' + esc(k.kategori) + '</span><b>' + k.n + '</b></div>'; }).join('') + '</div></div>';
+      }).catch(gagal);
+    }
+    $('#btnCsv').onclick = function () {
+      rpc('eksporPinjam', TOKEN, $('#eDari').value, $('#eSampai').value).then(function (csv) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'peminjaman-' + $('#eDari').value + '.csv'; a.click();
+      }).catch(gagal);
+    };
+
+    function bukaTab(t) {
+      $$('#tabs button').forEach(function (x) { x.classList.toggle('on', x.dataset.t === t); });
+      ['meja', 'aktif', 'pesan', 'anggota', 'lap'].forEach(function (p) { $('#p-' + p).hidden = p !== t; });
+      if (t === 'lap') laporan();
+    }
+    $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) bukaTab(b.dataset.t); });
+
+    if (TOKEN) muat();
+  </script>
+</body>
+</html>

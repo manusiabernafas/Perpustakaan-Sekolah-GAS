@@ -1,0 +1,91 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk: #e7d8bb; --manila: #f4e6c8; --card: #fcf6e6; --ink: #2b2118; --muted: #6f6150; --rule: #c7b28b;
+    --red: #b8322a; --blue: #2f4d7a; --green: #3d6b3a; --line: #c9d3e6; --wood: #6b4a2e;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { font-family: "Courier Prime", ui-monospace, monospace; background: var(--desk); color: var(--ink); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: "Libre Baskerville", Georgia, serif; font-weight: 700; margin: 0; line-height: 1.15; }
+  .serif { font-family: "Libre Baskerville", Georgia, serif; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 16px; }
+  .muted { color: var(--muted); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); background: var(--ink); color: var(--card); font-weight: 700; font-size: 15px; border-radius: 3px; letter-spacing: .02em; }
+  .btn:hover { background: #45362a; }
+  .btn.line { background: transparent; color: var(--ink); }
+  .btn.line:hover { background: var(--manila); }
+  .btn.red { background: var(--red); border-color: var(--red); }
+  .btn.blue { background: var(--blue); border-color: var(--blue); }
+  .btn.sm { min-height: 34px; padding: 0 12px; font-size: 14px; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  /* Input bergaya baris mesin ketik */
+  .input { width: 100%; min-height: 44px; padding: 8px 4px; border: 0; border-bottom: 2px solid var(--ink); background: transparent; font-size: 17px; outline: none; border-radius: 0; }
+  .input:focus { border-bottom-color: var(--red); background: rgba(255, 255, 255, .35); }
+  select.input { background: transparent; }
+  textarea.input { min-height: 70px; resize: vertical; }
+  .field { display: block; }
+  .field > span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+  .grid2 { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+
+  /* Kartu indeks: garis merah di bawah judul, garis biru tipis, lubang di bawah */
+  .icard { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; position: relative; padding: 14px 18px 30px; box-shadow: 0 1px 0 var(--rule), 0 3px 0 var(--manila), 0 4px 0 var(--rule); }
+  .icard .ih { border-bottom: 2px solid var(--red); padding-bottom: 6px; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+  .icard .ln { border-bottom: 1px solid var(--line); padding: 3px 0; min-height: 29px; }
+  .icard::after { content: ''; position: absolute; left: 50%; bottom: 9px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 1px solid var(--rule); background: var(--desk); }
+
+  /* Stempel karet */
+  .stamp { display: inline-block; border: 2px solid currentColor; padding: 2px 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; border-radius: 4px; transform: rotate(-4deg); }
+  .stamp.ok { color: var(--green); } .stamp.no { color: var(--red); } .stamp.wait { color: var(--blue); }
+  .stamp.big { font-size: 18px; padding: 4px 14px; border-width: 3px; }
+
+  /* Tab pembatas laci */
+  .dividers { display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-end; border-bottom: 2px solid var(--wood); }
+  .dividers button { border: 2px solid var(--wood); border-bottom: 0; background: var(--manila); padding: 8px 16px 6px; border-radius: 10px 10px 0 0; font-weight: 700; margin-bottom: -2px; color: var(--ink); }
+  .dividers button.on { background: var(--card); position: relative; z-index: 1; padding-top: 12px; }
+  .dividers button small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 99; background: var(--card); border: 2px solid var(--ink); padding: 12px 18px; font-weight: 700; display: none; max-width: calc(100% - 32px); box-shadow: 4px 4px 0 var(--ink); }
+  .toast.err { color: var(--red); border-color: var(--red); box-shadow: 4px 4px 0 var(--red); }
+  dialog { border: 1px solid var(--rule); border-radius: 4px; padding: 0; width: min(600px, calc(100% - 24px)); background: var(--card); color: var(--ink); }
+  dialog::backdrop { background: rgba(43, 33, 24, .6); }
+  .dhead { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 2px solid var(--red); font-family: "Libre Baskerville"; font-weight: 700; }
+  .dhead button { background: none; border: 0; padding: 4px; display: flex; }
+  .dbody { padding: 18px; display: grid; gap: 14px; max-height: 78vh; overflow-y: auto; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+<script>
+  function $(s, el) { return (el || document).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(msg, err) { var t = $('#toast'); if (!t) return; t.textContent = msg; t.className = 'toast' + (err ? ' err' : ''); t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 4200); }
+  function rpc(fn) { var a = [].slice.call(arguments, 1); return new Promise(function (ok, no) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(no); r[fn].apply(r, a); }); }
+  function rupiah(n) { return 'Rp' + Math.round(Number(n || 0)).toLocaleString('id-ID'); }
+  var BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], HARI_P = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  function tgl(t) { if (!t) return '-'; var p = t.slice(0, 10).split('-'); return +p[2] + ' ' + BULAN[+p[1] - 1] + ' ' + p[0]; }
+  function tglHari(t) { if (!t) return '-'; var p = t.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return HARI_P[d.getDay()] + ', ' + tgl(t); }
+  // Ikon garis (gaya Lucide)
+  var IK = {
+    book: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+    books: '<svg class="ico" viewBox="0 0 24 24"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/></svg>',
+    search: '<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    user: '<svg class="ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    clock: '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+    x: '<svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    msg: '<svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    undo: '<svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    plus: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    bookmark: '<svg class="ico" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+    dl: '<svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+    key: '<svg class="ico" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>',
+    lib: '<svg class="ico" viewBox="0 0 24 24"><path d="M3 22h18M6 18V11M10 18V11M14 18V11M18 18V11M12 2 20 7H4z"/></svg>'
+  };
+</script>
